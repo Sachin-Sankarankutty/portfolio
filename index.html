@@ -2,286 +2,653 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Sachin S — Cloud & DevOps Engineer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sachin S — DevOps & Cloud Engineer | AWS · Kubernetes · Terraform</title>
+  <meta name="description" content="Sachin S — DevOps & Cloud Engineer in the UAE with 7 years of experience across AWS and Azure. Terraform, Kubernetes (Amazon EKS), CI/CD with GitHub Actions and Jenkins, and Linux systems engineering." />
 
-  <link rel="stylesheet" href="style.css">
+  <!-- Link preview on LinkedIn / WhatsApp / Slack -->
+  <meta property="og:title" content="Sachin S — DevOps & Cloud Engineer" />
+  <meta property="og:description" content="AWS · Azure · Terraform · Kubernetes · CI/CD — 7 years building secure, automated cloud platforms." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sachin-sankarankutty.github.io/portfolio/" />
+  <meta property="og:image" content="https://sachin-sankarankutty.github.io/portfolio/profile.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --bg-2: #11171f;
+      --card: #141b24;
+      --border: #222c38;
+      --text: #e6edf3;
+      --muted: #8b98a8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --radius: 12px;
+      --max: 1080px;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 15, 20, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max); margin: 0 auto; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { font-family: var(--mono); font-weight: 500; color: var(--text); }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); font-size: 14px; font-weight: 500; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    /* HERO */
+    .hero { padding: 88px 0 56px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; }
+    .eyebrow {
+      font-family: var(--mono); font-size: 13px; color: var(--accent-2);
+      margin-bottom: 14px; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .eyebrow::before {
+      content: ""; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent-2); box-shadow: 0 0 10px var(--accent-2);
+    }
+    h1 { font-size: clamp(36px, 5vw, 54px); line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; }
+    .headline { font-size: clamp(18px, 2.2vw, 22px); color: var(--accent); font-weight: 600; margin-top: 10px; }
+    .value { color: var(--muted); font-size: 18px; max-width: 620px; margin-top: 18px; }
+    .hero img {
+      width: 200px; height: 200px; object-fit: cover; border-radius: 50%;
+      border: 3px solid var(--border); box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.08);
+    }
+    .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 20px; border-radius: 8px; font-weight: 600; font-size: 15px;
+      border: 1px solid var(--border); color: var(--text); background: var(--card);
+      transition: border-color .15s, transform .15s;
+    }
+    .btn:hover { border-color: var(--accent); text-decoration: none; transform: translateY(-1px); }
+    .btn.primary { background: var(--accent); color: #04121c; border-color: var(--accent); }
+
+    /* IMPACT STRIP */
+    .stats {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      background: var(--bg-2); overflow: hidden;
+    }
+    .stat { padding: 22px 20px; border-right: 1px solid var(--border); }
+    .stat:last-child { border-right: none; }
+    .stat b { display: block; font-size: 28px; font-weight: 700; color: var(--text); }
+    .stat span { color: var(--muted); font-size: 14px; }
+
+    /* SECTIONS */
+    section { padding: 72px 0 8px; }
+    .section-label { font-family: var(--mono); color: var(--accent); font-size: 13px; margin-bottom: 6px; }
+    h2 { font-size: 30px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 12px; }
+    .section-desc { color: var(--muted); max-width: 720px; margin-bottom: 32px; }
+
+    /* CARDS */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+    }
+    .card h3 { font-size: 17px; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 15px; }
+
+    /* PROJECTS */
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .project { display: flex; flex-direction: column; transition: border-color .15s; }
+    .project:hover { border-color: #33465c; }
+    .project.featured { grid-column: 1 / -1; border-color: rgba(56, 189, 248, 0.4); }
+    .project .tag-featured {
+      font-family: var(--mono); font-size: 12px; color: var(--accent-2); margin-bottom: 8px;
+    }
+    .project h3 { font-size: 19px; margin-bottom: 10px; }
+    .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .chip {
+      font-family: var(--mono); font-size: 12px; padding: 3px 9px; border-radius: 6px;
+      background: rgba(56, 189, 248, 0.08); color: #9fdcfb; border: 1px solid rgba(56, 189, 248, 0.18);
+    }
+    .case dt {
+      font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--accent); font-weight: 600; margin-top: 12px;
+    }
+    .case dd { color: var(--muted); font-size: 15px; }
+    .case ul { padding-left: 18px; }
+    .case li { margin: 3px 0; }
+    .project-links { margin-top: auto; padding-top: 18px; display: flex; gap: 16px; font-size: 14px; font-weight: 600; }
+
+    /* EXPERIENCE TIMELINE */
+    .timeline { border-left: 2px solid var(--border); margin-left: 6px; }
+    .job { position: relative; padding: 0 0 36px 28px; }
+    .job::before {
+      content: ""; position: absolute; left: -8px; top: 6px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--bg); border: 2px solid var(--accent);
+    }
+    .job.current::before { background: var(--accent); }
+    .job-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; }
+    .job h3 { font-size: 18px; }
+    .job .role { color: var(--accent); font-weight: 600; font-size: 15px; }
+    .job .meta { color: var(--muted); font-family: var(--mono); font-size: 13px; }
+    .job ul { margin-top: 10px; padding-left: 18px; color: var(--muted); }
+    .job li { margin: 5px 0; }
+    .job li strong { color: var(--text); font-weight: 600; }
+
+    /* SKILLS */
+    .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .skill-group h3 { font-size: 15px; margin-bottom: 12px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-size: 13px; padding: 5px 11px; border-radius: 999px;
+      background: var(--bg-2); border: 1px solid var(--border); color: var(--text);
+    }
+
+    /* CERTS */
+    .certs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .cert { display: flex; flex-direction: column; gap: 6px; }
+    .cert .issuer { font-family: var(--mono); font-size: 12px; color: var(--accent-2); }
+    .cert h3 { font-size: 16px; margin: 0; }
+    .cert.primary { border-color: rgba(34, 197, 94, 0.45); }
+
+    /* CONTACT */
+    .contact-box {
+      background: linear-gradient(135deg, rgba(56,189,248,.10), rgba(34,197,94,.06));
+      border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 40px; text-align: center;
+    }
+    .contact-box p { color: var(--muted); max-width: 560px; margin: 0 auto 24px; }
+    .contact-box .cta { justify-content: center; }
+
+    footer {
+      margin-top: 72px; padding: 28px 0; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 14px; text-align: center;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero img { width: 140px; height: 140px; order: -1; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(2) { border-right: none; }
+      .stat:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+      .stat { padding: 18px 16px; }
+      .stat b { font-size: 21px; }
+      .grid-3, .certs { grid-template-columns: 1fr; }
+      .projects, .skills { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
 </head>
 
 <body>
 
   <!-- NAVIGATION -->
   <nav>
-    <a href="#about">About</a>
-    <a href="#services">Services</a>
-    <a href="#experience">Experience</a>
-    <a href="#projects">Projects</a>
-    <a href="#skills">Skills</a>
-    <a href="#certifications">Certifications</a>
-    <a href="#contact">Contact</a>
+    <div class="nav-inner">
+      <a href="#top" class="brand">sachin<span>@</span>cloud:~$</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
   </nav>
 
-  <div class="container">
+  <main class="container" id="top">
 
-    <!-- ABOUT -->
-    <section id="about">
-      <div class="hero">
-        <img src="profile.jpg" alt="Sachin S">
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero-grid">
         <div>
+          <div class="eyebrow">Open to DevOps / Cloud roles · UAE</div>
           <h1>Sachin S</h1>
-          <p class="subtitle">DevOps Engineer . Cloud Engineer · Linux System Administrator</p>
+          <p class="headline">DevOps &amp; Cloud Engineer · AWS · Kubernetes · Terraform</p>
+          <p class="value">
+            I build secure, automated cloud platforms on AWS and Azure, from Terraform
+            and CI/CD pipelines to production workloads on Kubernetes, backed by
+            7 years of hands-on Linux systems engineering.
+          </p>
+          <div class="cta">
+            <!-- Upload your CV as a PDF to the repo with this exact file name -->
+            <a class="btn primary" href="Sachin_S_DevOps_CV.pdf" download>Download CV</a>
+            <a class="btn" href="https://github.com/Sachin-Sankarankutty" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn" href="https://www.linkedin.com/in/sachin-sankarankutty" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn" href="mailto:sachin.sankarankutty96@gmail.com">Email me</a>
+          </div>
         </div>
+        <img src="profile.jpg" alt="Portrait of Sachin S" width="200" height="200" />
       </div>
+    </header>
 
-      <p>
-      I am a Linux Administrator and Cloud Engineer with hands-on experience in managing, securing, and optimizing Linux-based systems and cloud infrastructure. I have 6+ years of experience working with enterprise Linux systems, AWS & Azure cloud platforms, automation, monitoring, and security. I specialize in maintaining highly available environments, automating routine operations, and ensuring system reliability across development, testing, and production workloads.
-      My expertise includes Linux system administration, cloud platforms, server monitoring, performance tuning, and incident troubleshooting. I have worked extensively with virtualization, containerized environments, and CI/CD-driven deployments, enabling scalable and cost-effective solutions.
-      I am passionate about automation, reliability, and continuous improvement, and I thrive in environments where stability and innovation go hand in hand. My goal is to design and support infrastructure that is secure, resilient, and aligned with business needs.
+    <!-- IMPACT STRIP -->
+    <div class="stats" aria-label="Highlights">
+      <div class="stat"><b>7 yrs</b><span>Cloud, DevOps &amp; Linux</span></div>
+      <div class="stat"><b>AWS + Azure</b><span>Multi-cloud delivery</span></div>
+      <div class="stat"><b>500+</b><span>Sites &amp; accounts migrated</span></div>
+      <div class="stat"><b>AWS SA</b><span>Certified Solutions Architect</span></div>
+    </div>
+
+    <!-- ABOUT / WHAT I DO -->
+    <section id="about">
+      <p class="section-label">// about</p>
+      <h2>What I do</h2>
+      <p class="section-desc">
+        I'm a DevOps Engineer at FindQo Technology in Dubai, where I design multi-account
+        AWS infrastructure with Terraform, run Kubernetes workloads, and build CI/CD
+        pipelines for web, VR and banking platforms. Before that I spent six years in
+        enterprise Linux and hosting operations at TCS, VIPoint and Poornam, which is
+        where I learned to care about uptime, security and clean automation.
       </p>
-
-      <div class="links">
-        <a href="mailto:sachin.sankarankutty96@gmail.com">Email</a>
-        <a href="https://www.linkedin.com/in/sachin-sankarankutty" target="_blank">LinkedIn</a>
-        <a href="https://github.com/Sachin-Sankarankutty" target="_blank">GitHub</a>
+      <div class="grid-3">
+        <div class="card">
+          <h3>☁️ Cloud Architecture</h3>
+          <p>Multi-account AWS and Azure environments with isolated staging and production, private networking, least-privilege IAM, and managed databases.</p>
+        </div>
+        <div class="card">
+          <h3>⚙️ Platform &amp; CI/CD Automation</h3>
+          <p>Reusable Terraform modules, Ansible configuration management, and GitHub Actions and Jenkins pipelines that replace manual releases with repeatable ones.</p>
+        </div>
+        <div class="card">
+          <h3>☸️ Kubernetes Operations</h3>
+          <p>Amazon EKS clusters, Helm deployments, autoscaling, and controlled version and node-group upgrades with tested rollback plans.</p>
+        </div>
       </div>
     </section>
 
-      <!-- SERVICES -->
-  <section id="services">
-    <div class="container">
-      <h2>Services</h2>
+    <!-- PROJECTS -->
+    <section id="projects">
+      <p class="section-label">// projects</p>
+      <h2>Featured projects</h2>
       <p class="section-desc">
-        I deliver end-to-end Linux administration services to keep systems secure, optimized, and operating reliably. With experience across multiple Linux distributions and tools, I manage everything from initial server setup to advanced infrastructure operations.
+        Selected infrastructure I've designed and delivered. Client work is described
+        without confidential details; public reference implementations are linked where available.
       </p>
-      <div class="services-grid">
 
-        <div class="service-card">
-          <h3>Linux Server Setup & Administration</h3>
-          <p>
-            I deliver end-to-end Linux server setup, configuration, 
-            optimization, and troubleshooting. My expertise includes 
-            user and group management, SSH security hardening, firewall 
-            configuration, storage and disk management, process 
-            monitoring, and automated task scheduling.
-          </p>
-        </div>
+      <div class="projects">
 
-        <div class="service-card">
-          <h3>Infrastructure as a Service and Automation</h3>
-          <p>
-            I design and manage infrastructure as code using Terraform 
-            and automate configuration and deployments with Ansible 
-            and Bash scripting to ensure consistency and scalability. 
-            I also build and maintain CI/CD pipelines using Git and 
-            GitHub to enable reliable version control, automated testing, 
-            and continuous delivery.
-          </p>
-        </div>
+        <!-- PROJECT 1 — FEATURED -->
+        <article class="card project featured">
+          <div class="tag-featured">★ FEATURED</div>
+          <h3>Multi-Account AWS Infrastructure with Terraform</h3>
+          <div class="stack">
+            <span class="chip">Terraform</span><span class="chip">AWS Organizations</span>
+            <span class="chip">IAM</span><span class="chip">VPC</span>
+            <span class="chip">S3 remote state</span><span class="chip">GitHub Actions</span>
+          </div>
+          <dl class="case">
+            <dt>Problem</dt>
+            <dd>Staging and production needed full isolation, plus a repeatable way to provision and change infrastructure without manual console work.</dd>
+            <dt>What I built</dt>
+            <dd>
+              <ul>
+                <li>Separate AWS accounts for staging and production, each with its own Terraform remote state.</li>
+                <li>Cross-account IAM roles so deployments assume least-privilege roles instead of using long-lived keys.</li>
+                <li>Reusable Terraform modules for networking, compute and data, applied the same way in every environment.</li>
+              </ul>
+            </dd>
+            <dt>Outcome</dt>
+            <!-- TIP: add a number you can defend, e.g. "new environment in ~X minutes instead of Y days" -->
+            <dd>Environments are created and changed from code, staging mirrors production with no drift, and a mistake in staging can't reach production.</dd>
+          </dl>
+          <div class="project-links">
+            <!-- TODO: replace with your public reference repo and diagram -->
+            <a href="https://github.com/Sachin-Sankarankutty" target="_blank" rel="noopener">GitHub →</a>
+          </div>
+        </article>
 
-        <div class="service-card">
-          <h3>Cloud Infrastructure & Server Management</h3>
-          <p>
-            I design, deploy, and manage cloud-based servers with a focus 
-            on scalability, security, and cost optimization. This includes 
-            cloud resource provisioning, instance hardening, storage and 
-            network configuration, performance monitoring, and high-availability setup.
-          </p>
-        </div>
+        <!-- PROJECT 2 -->
+        <article class="card project">
+          <h3>Containerised Application Deployment on Amazon EKS</h3>
+          <div class="stack">
+            <span class="chip">EKS</span><span class="chip">Kubernetes</span><span class="chip">Helm</span>
+            <span class="chip">Docker</span><span class="chip">ECR</span><span class="chip">Terraform</span>
+            <span class="chip">GitHub Actions</span><span class="chip">CloudWatch</span>
+          </div>
+          <dl class="case">
+            <dt>Problem</dt>
+            <dd>Applications needed to scale with demand and deploy automatically, without hand-managed servers.</dd>
+            <dt>What I built</dt>
+            <dd>
+              <ul>
+                <li>EKS cluster with managed node groups in a multi-AZ VPC, provisioned with Terraform.</li>
+                <li>Docker images pushed to ECR and deployed by GitHub Actions on every merge.</li>
+                <li>ALB Ingress, Horizontal Pod Autoscaling, IRSA for pod-level AWS access, and Container Insights.</li>
+                <li>Planned cluster and node-group upgrades with add-on compatibility checks and rollback strategies.</li>
+              </ul>
+            </dd>
+            <dt>Outcome</dt>
+            <dd>Push-to-deploy releases, automatic scaling under load, and upgrades without service disruption.</dd>
+          </dl>
+          <div class="project-links">
+            <a href="https://github.com/Sachin-Sankarankutty" target="_blank" rel="noopener">GitHub →</a>
+          </div>
+        </article>
 
-        <div class="service-card">
-          <h3>DNS Configuration & Network Management</h3>
-          <p>
-            I manage end-to-end DNS operations, including A, MX, CNAME, 
-            TXT, and CAA records, along with nameserver configuration, 
-            domain mapping, and troubleshooting using tools such as dig, 
-            nslookup, and traceroute. I also implement IP blocking, 
-            firewall rules, and network-level security controls to enhance 
-            infrastructure protection.
-          </p>
-        </div>
+        <!-- PROJECT 3 -->
+        <article class="card project">
+          <h3>Secure 3-Tier Web Application on AWS</h3>
+          <div class="stack">
+            <span class="chip">VPC</span><span class="chip">ALB</span><span class="chip">EC2 / Auto Scaling</span>
+            <span class="chip">Amazon RDS</span><span class="chip">Security Groups</span><span class="chip">Terraform</span>
+          </div>
+          <dl class="case">
+            <dt>Problem</dt>
+            <dd>The frontend and API needed to scale independently, and the database had to be unreachable from the internet.</dd>
+            <dt>What I built</dt>
+            <dd>
+              <ul>
+                <li>Separate, independently scalable tiers for the frontend and the API behind load balancers.</li>
+                <li>Managed Amazon RDS in private subnets, reachable only from the API tier's security group.</li>
+                <li>Public, private and data subnets across availability zones.</li>
+              </ul>
+            </dd>
+            <dt>Outcome</dt>
+            <dd>Each tier scales on its own, the attack surface is smaller, and the data layer is isolated by design.</dd>
+          </dl>
+          <div class="project-links">
+            <a href="https://github.com/Sachin-Sankarankutty" target="_blank" rel="noopener">GitHub →</a>
+          </div>
+        </article>
 
-        <div class="service-card">
-          <h3>Web Hosting & cPanel/WHM Management</h3>
-          <p>
-            Experienced in administering cPanel/WHM-based hosting 
-            environments, including FTP setup, website deployment, 
-            account provisioning, backup management, and cross-provider 
-            migrations. Skilled in managing IP-based and name-based 
-            virtual hosting configurations.
+        <!-- PROJECT 4 -->
+        <article class="card project">
+          <h3>Global Static Platform for Next.js on AWS</h3>
+          <div class="stack">
+            <span class="chip">S3</span><span class="chip">CloudFront</span><span class="chip">ACM</span>
+            <span class="chip">Route 53</span><span class="chip">OAC</span>
+          </div>
+          <dl class="case">
+            <dt>Problem</dt>
+            <dd>A Next.js frontend needed fast global delivery over HTTPS without exposing the origin bucket.</dd>
+            <dt>What I built</dt>
+            <dd>
+              <ul>
+                <li>Private S3 origin served only through CloudFront.</li>
+                <li>ACM certificate and Route 53 DNS for a custom HTTPS domain.</li>
+                <li>Caching policies tuned for static assets and HTML.</li>
+              </ul>
+            </dd>
+            <dt>Outcome</dt>
+            <dd>Highly available, low-latency delivery worldwide, with no public bucket access.</dd>
+          </dl>
+          <div class="project-links">
+            <a href="https://github.com/Sachin-Sankarankutty" target="_blank" rel="noopener">GitHub →</a>
+          </div>
+        </article>
 
-          </p>
-        </div>
+        <!-- PROJECT 5 -->
+        <article class="card project">
+          <h3>Banking Application on Azure with CI/CD</h3>
+          <div class="stack">
+            <span class="chip">Azure VMs</span><span class="chip">VNets</span><span class="chip">Entra ID</span>
+            <span class="chip">Key Vault</span><span class="chip">GitHub Actions</span><span class="chip">App Insights</span>
+          </div>
+          <dl class="case">
+            <dt>Problem</dt>
+            <dd>A banking client needed compliant Azure infrastructure, and releases were done by hand.</dd>
+            <dt>What I built</dt>
+            <dd>
+              <ul>
+                <li>Provisioned and configured the Azure environment to meet the client's security and compliance requirements.</li>
+                <li>GitHub Actions YAML workflows that build and deploy the application to Azure.</li>
+                <li>Secrets managed in Key Vault; monitoring through Azure Monitor and Application Insights.</li>
+              </ul>
+            </dd>
+            <dt>Outcome</dt>
+            <dd>Manual releases replaced by consistent, repeatable pipeline deployments.</dd>
+          </dl>
+        </article>
 
-        <div class="service-card">
-          <h3>Monitoring, Logging & Performance Optimization</h3>
-          <p>
-            I implement monitoring and alerting solutions to ensure 
-            system reliability and proactive issue detection. This 
-            includes configuring metrics, logs, dashboards, alerts, 
-            and optimizing system performance through resource tuning 
-            and capacity planning.
-          </p>
-        </div>
+        <!-- PROJECT 6 -->
+        <article class="card project">
+          <h3>Fleet-Wide Security Agent Rollout with Ansible</h3>
+          <div class="stack">
+            <span class="chip">Ansible</span><span class="chip">Bash</span><span class="chip">Linux</span>
+            <span class="chip">Splunk</span><span class="chip">SentinelOne</span><span class="chip">Wazuh</span><span class="chip">Rapid7</span>
+          </div>
+          <dl class="case">
+            <dt>Problem</dt>
+            <dd>New production Linux servers had to be built and brought under security monitoring quickly and consistently.</dd>
+            <dt>What I built</dt>
+            <dd>
+              <ul>
+                <li>Built production Linux servers with full networking and IP configuration.</li>
+                <li>Ansible playbooks and Bash scripts that install and register Splunk, SentinelOne, Wazuh and Rapid7 agents.</li>
+              </ul>
+            </dd>
+            <dt>Outcome</dt>
+            <dd>Every server ships with the same security baseline, with no missed agents and no manual steps.</dd>
+          </dl>
+          <div class="project-links">
+            <a href="https://github.com/Sachin-Sankarankutty" target="_blank" rel="noopener">GitHub →</a>
+          </div>
+        </article>
 
       </div>
-    </div>
-  </section>
+    </section>
 
     <!-- EXPERIENCE -->
     <section id="experience">
+      <p class="section-label">// experience</p>
       <h2>Experience</h2>
+      <p class="section-desc">From Linux hosting support to cloud platform engineering.</p>
 
-      <h3>Tata Consultancy Services — IT Analyst</h3>
-      <p><em>Sep 2024 – Oct 2025</em></p>
-      <ul>
-        <li>Installed, configured, and managed Linux servers (RHEL, CentOS, Ubuntu, SUSE) for enterprise environments.</li>
-        <li>Automated provisioning, package management, and patching using Ansible and Bash.</li>
-        <li>Integrated Linux servers into Active Directory domains for centralized authentication.</li>
-        <li>Managed AWS and Azure cloud-based Linux VMs, including IAM policy management, storage, and network configuration.</li>
-        <li>Collaborated in CAB meetings to review system changes, reducing post-deployment incidents by 20%.</li>
-        <li>Deployed and monitored cloud-based workloads using AWS EC2, S3, Lambda, CloudFormation, Azure Virtual Machines, Azure Resource Manager (ARM) templates.</li>
-        <li>Implemented cloud security best practices, including IAM roles, security groups, VPNs, and firewall configurations to ensure a secure hybrid cloud environment.</li>
-        ...
-      </ul>
+      <div class="timeline">
 
-      <h3>VIPoint Solutions — Sr. Systems Engineer</h3>
-      <p><em>Jan 2021 – Aug 2024</em></p>
-      <ul>
-        <li>Provided 24×7 Linux infrastructure support and ensured stable operations across multiple environments.</li>
-        <li>Designed automated backup and restore scripts, preventing data loss and improving recovery time</li>
-        <li>Reduced malware and intrusion incidents by 30% through proactive firewall rule tuning and system audits.</li>
-        <li>Assisted customers with hosting services and optimized cPanel/WHM server performance.</li>
-        <li>Managed web, mail, and database servers, ensuring compliance with client SLAs.</li>
-        <li>Ensured customer satisfaction by writing concise and useful solutions to customer questions sent via email, chat, and forums.</li>
-        ...
-      </ul>
+        <div class="job current">
+          <div class="job-head">
+            <div>
+              <h3>FindQo Technology FZCO</h3>
+              <div class="role">DevOps Engineer</div>
+            </div>
+            <div class="meta">Feb 2026 – Present · Dubai, UAE</div>
+          </div>
+          <ul>
+            <li>Designed <strong>multi-account AWS infrastructure with Terraform</strong>: isolated staging and production, separate remote state, and cross-account IAM roles.</li>
+            <li>Architected a web application with <strong>independently scalable frontend and API tiers</strong> and Amazon RDS in private subnets reachable only from the API.</li>
+            <li>Built a highly available <strong>Next.js platform on S3, CloudFront, ACM and Route 53</strong> with HTTPS and optimised global caching.</li>
+            <li>Managed <strong>Kubernetes clusters</strong>: version and node-group upgrades, Helm deployments, add-on validation, and planned rollbacks.</li>
+            <li>Designed an end-to-end DevOps pipeline that provisions and deploys scalable AWS infrastructure for a <strong>VR platform</strong>.</li>
+            <li>Delivered <strong>Azure infrastructure for a banking application</strong> and automated its releases with <strong>GitHub Actions</strong>.</li>
+            <li>Worked with Azure Data Factory for ETL and data integration, and with Power BI dashboards.</li>
+          </ul>
+        </div>
 
-      <h3>Poornam Info Vision - Linux Server Administrator</h3>
-      <p><em>Jan 2019 – Dec 2020</em></p>
-      <ul>
-        <li>Delivered global Linux server support via chat and ticket-based systems</li>
-        <li>Migrated 500+ client websites, domains, and user accounts with minimal downtime and resolved DNS, FTP, and email client issues for hosting clients, improving resolution time by 25%. </li>
-        <li>Monitored server logs and implemented spam/spoofing countermeasures using CSF and IPTables.</li>
-        <li>Troubleshooting spoofing, spamming and hacking activities.</li>
-        <li>Worked on domain transfer and registration as well as the installation of various SSL services.</li>
-      </ul>
+        <div class="job">
+          <div class="job-head">
+            <div>
+              <h3>Tata Consultancy Services</h3>
+              <div class="role">IT Analyst (Cloud &amp; Linux Engineer)</div>
+            </div>
+            <div class="meta">Sep 2024 – Oct 2025 · Kochi, India</div>
+          </div>
+          <ul>
+            <li>Provisioned AWS resources (EC2, EBS, S3, IAM, ELB, Auto Scaling, VPC) <strong>with Terraform</strong> for enterprise Linux workloads in hybrid environments.</li>
+            <li>Automated Linux provisioning, configuration and patching with <strong>Ansible and Bash</strong>, reducing manual effort and configuration drift.</li>
+            <li>Managed <strong>VMware vSphere</strong>: VM provisioning, resource allocation, snapshots and troubleshooting.</li>
+            <li>Integrated Linux and Windows systems with <strong>Active Directory and Group Policy</strong> for centralised authentication.</li>
+            <li>Enforced IAM least privilege, security groups, NACLs, VPN and OS hardening; built monitoring with <strong>CloudWatch, Prometheus and Grafana</strong>.</li>
+            <li>Took part in CAB reviews of system changes, helping cut post-deployment incidents by 20%.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job-head">
+            <div>
+              <h3>VIPoint Solutions Pvt Ltd</h3>
+              <div class="role">Senior Systems Engineer</div>
+            </div>
+            <div class="meta">Jan 2021 – Aug 2024 · Kochi, India</div>
+          </div>
+          <ul>
+            <li>Provided <strong>24×7 Linux infrastructure support</strong> across cloud and hosting environments, consistently meeting client SLAs.</li>
+            <li>Administered <strong>RHEL 7/8/9</strong>: installation, patching, hardening and performance tuning.</li>
+            <li>Developed automated <strong>backup and restore scripts</strong> that cut recovery time and prevented data loss.</li>
+            <li>Reduced malware and intrusion incidents by 30% through firewall rule tuning and system audits.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job-head">
+            <div>
+              <h3>Poornam Info Vision Pvt Ltd</h3>
+              <div class="role">Linux Server Administrator</div>
+            </div>
+            <div class="meta">Jan 2019 – Dec 2020 · Kochi, India</div>
+          </div>
+          <ul>
+            <li>Migrated <strong>500+ client websites, domains and accounts</strong> with minimal downtime.</li>
+            <li>Resolved DNS, FTP and email issues for global hosting clients, improving resolution time by 25%.</li>
+            <li>Ran backup, snapshot and restore operations; handled SSL, domain transfers and anti-spam controls (CSF, iptables).</li>
+          </ul>
+        </div>
+
+      </div>
     </section>
 
-<!-- PROJECTS -->
-<section id="projects">
-  <h2>Projects</h2>
-
-  <div class="project-item">
-    <h3>Enterprise Linux Infrastructure Deployment & Hardening (RHEL / CentOS / Ubuntu)</h3>
-    <ul>
-      <li>Installed, configured, and maintained Red Hat Enterprise Linux, CentOS, and Ubuntu servers across production and non-production environments.</li>
-      <li>Implemented OS hardening standards including secure SSH configuration, security policies, file permission audits, SELinux enforcement, and firewall rules using Firewalld, IPTables, and CSF.</li>
-      <li>Performed system security audits and vulnerability remediation in line with enterprise compliance requirements.</li>
-      <li>Automated baseline server configuration and patching using Ansible and Bash, reducing manual errors and improving consistency.</li>
-      ...
-    </ul>
-  </div>
-
-  <div class="project-item">
-    <h3>Centralized Monitoring & Performance Management (Prometheus / Grafana / Nagios)</h3>
-    <ul>
-      <li>Designed and implemented centralized monitoring using Prometheus, Grafana, and Nagios for Linux servers and cloud workloads.</li>
-      <li>Configured alerting thresholds to proactively detect performance bottlenecks and service degradation.</li>
-      <li>Improved system availability and reduced downtime through proactive monitoring and alert driven incident response.</li>
-      ...
-    </ul>
-  </div>
-
-  <div class="project-item">
-    <h3>Virtualization & Capacity Planning (VMware / VirtualBox)</h3>
-    <ul>
-      <li>Managed virtualized environments using VMware and VirtualBox for enterprise and lab workloads.</li>
-      <li>Performed capacity planning by analyzing historical resource usage trends and forecasting CPU, memory, and storage requirements.</li>
-      <li>Optimized VM resource allocation, improving performance while reducing infrastructure overhead.</li>
-      <li>Supported VM provisioning, snapshot management, backup, and recovery operations.</li>
-      ...
-    </ul>
-  </div>
-
-  <div class="project-item">
-    <h3>Containerization & Application Deployment (Docker)</h3>
-    <ul>
-      <li>Containerized Linux-based applications using Docker, improving portability and deployment speed.</li>
-      <li>Created and maintained Dockerfiles and managed container lifecycle operations.</li>
-      <li>Deployed containerized services on Linux VMs, enabling consistent application environments across development and production.</li>
-      ...
-    </ul>
-  </div>
-
-  <div class="project-item">
-    <h3>Disaster Recovery (DR) Planning & Backup Automation</h3>
-    <ul>
-      <li>Designed and tested Disaster Recovery (DR) plans for Linux servers and cloud workloads.</li>
-      <li>Implemented automated backups using snapshots and scripted backup solutions for critical systems.</li>
-      <li>Documented recovery procedures to ensure minimal RTO and RPO during incidents.</li>
-      ...
-    </ul>
-  </div>
-
-  <div class="project-item">
-    <h3>Cloud Infrastructure Automation & Virtual Linux Environments (AWS / Azure)</h3>
-    <ul>
-      <li>Deployed and managed Linux virtual machines on AWS EC2 and Azure VMs, following security and performance best practices.</li>
-      <li>Automated infrastructure provisioning using Terraform and Ansible, reducing deployment effort by 70%.</li>
-      <li>Implemented system-level security controls including IAM roles, security groups, and network access rules.</li>
-      ...
-    </ul>
-  </div>
-</section>
-    
     <!-- SKILLS -->
     <section id="skills">
-      <h2>Skills</h2>
-      <p>
-      <strong>Operating Systems :</strong> Linux (RHEL, Ubuntu,  SUSE,  CentOS), Windows<br>  
-      <strong>AWS :</strong> EC2, S3, Lambda, CloudFormation, IAM, CloudWatch, ELB, ASG<br>
-      <strong>Azure :</strong> VMs, Storage, ARM Templates<br>
-      <strong>IaS and Automation :</strong> Terraform, Ansible, Bash Scripting, CI/CD Pipelines, Git, Github<br>
-      <strong>Containerization :</strong> Docker<br>
-      <strong>Virtualization :</strong> VMWare, VirtualBox<br>
-      <strong>Networking :</strong> Routing, Switch, VPN, DHCP, Subnetting, AWS Security Groups, NACL<br>
-      <strong>Firewall :</strong> IPTables, Firewalld, CSF<br>
-      <strong>Monitoring :</strong> Grafana, Nagios, CloudWatch<br>
-      <strong>Security Tools :</strong> Splunk, SentinelOne, Wazuh, Rapid7<br>
-      <strong>System Administration :</strong> NFS, LVM, SSH, SMTP, POP3, IMAP<br>
-      <strong>Webserver :</strong> Apache, Nginx<br>
-      <strong>Database :</strong> MySQL, MariaDB, Postgres<br>
-      <strong>Ticketing and Change Management Tools :</strong> Salesforce, Jira, WHMCS, Kayako, ServiceNow<br>
-      <strong>Control Panel :</strong> cPanel, WHM, Siteworx, Plesk<br>
-      <strong>Email :</strong> Exim, Postfix, Qmail
-      </p>
+      <p class="section-label">// skills</p>
+      <h2>Technical skills</h2>
+      <p class="section-desc">Tools I use in production, grouped by area.</p>
+
+      <div class="skills">
+        <div class="card skill-group">
+          <h3>Cloud — AWS</h3>
+          <div class="tags">
+            <span class="tag">EC2</span><span class="tag">EKS</span><span class="tag">ECR</span><span class="tag">VPC</span>
+            <span class="tag">IAM</span><span class="tag">S3</span><span class="tag">RDS</span><span class="tag">ALB</span>
+            <span class="tag">CloudFront</span><span class="tag">Route 53</span><span class="tag">ACM</span>
+            <span class="tag">CloudWatch</span><span class="tag">CloudTrail</span><span class="tag">Organizations</span>
+          </div>
+        </div>
+        <div class="card skill-group">
+          <h3>Cloud — Azure</h3>
+          <div class="tags">
+            <span class="tag">Virtual Machines</span><span class="tag">VNets</span><span class="tag">Entra ID</span>
+            <span class="tag">Key Vault</span><span class="tag">Storage Accounts</span><span class="tag">Azure Monitor</span>
+            <span class="tag">Application Insights</span><span class="tag">Data Factory</span>
+          </div>
+        </div>
+        <div class="card skill-group">
+          <h3>Infrastructure as Code &amp; Automation</h3>
+          <div class="tags">
+            <span class="tag">Terraform</span><span class="tag">CloudFormation</span>
+            <span class="tag">Ansible</span><span class="tag">Bash</span><span class="tag">Shell scripting</span>
+          </div>
+        </div>
+        <div class="card skill-group">
+          <h3>CI/CD &amp; Version Control</h3>
+          <div class="tags">
+            <span class="tag">GitHub Actions</span><span class="tag">Jenkins</span>
+            <span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Bitbucket</span>
+          </div>
+        </div>
+        <div class="card skill-group">
+          <h3>Containers &amp; Orchestration</h3>
+          <div class="tags">
+            <span class="tag">Docker</span><span class="tag">Kubernetes</span>
+            <span class="tag">Amazon EKS</span><span class="tag">Helm</span>
+          </div>
+        </div>
+        <div class="card skill-group">
+          <h3>Monitoring &amp; Logging</h3>
+          <div class="tags">
+            <span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">CloudWatch</span>
+            <span class="tag">Nagios</span><span class="tag">Splunk</span>
+          </div>
+        </div>
+        <div class="card skill-group">
+          <h3>Security &amp; Identity</h3>
+          <div class="tags">
+            <span class="tag">IAM</span><span class="tag">Active Directory</span><span class="tag">Group Policy</span>
+            <span class="tag">SentinelOne</span><span class="tag">Wazuh</span><span class="tag">Rapid7</span>
+            <span class="tag">CSF</span><span class="tag">iptables</span><span class="tag">firewalld</span>
+          </div>
+        </div>
+        <div class="card skill-group">
+          <h3>Linux, Systems &amp; Data</h3>
+          <div class="tags">
+            <span class="tag">RHEL</span><span class="tag">Ubuntu</span><span class="tag">CentOS</span><span class="tag">SUSE</span>
+            <span class="tag">VMware vSphere</span><span class="tag">LVM</span><span class="tag">NFS</span>
+            <span class="tag">Apache</span><span class="tag">Nginx</span>
+            <span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">MongoDB</span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- CERTIFICATIONS -->
-<section id="certifications">
-  <h2>Certifications</h2>
-
-  <div class="certifications-container">
-    <div class="cert-card">AWS Certified Solutions Architect – Associate</div>
-    <div class="cert-card">cPanel & WHM Sales Professional (CPSP)</div>
-    <div class="cert-card">LiteSpeed Certification</div>
-    <div class="cert-card">Customer Service, Customer Support, And Customer Experience</div>
-    <div class="cert-card">Lab - Terraform for Beginners</div>
-  </div>
-</section>
+    <section id="certifications">
+      <p class="section-label">// certifications</p>
+      <h2>Certifications</h2>
+      <div class="certs" style="margin-top: 24px;">
+        <div class="card cert primary">
+          <span class="issuer">AMAZON WEB SERVICES</span>
+          <h3>AWS Certified Solutions Architect – Associate</h3>
+          <!-- TODO: paste your Credly badge URL here -->
+          <a href="#" target="_blank" rel="noopener">Verify credential →</a>
+        </div>
+        <div class="card cert">
+          <span class="issuer">LITESPEED TECHNOLOGIES</span>
+          <h3>LiteSpeed Certification</h3>
+        </div>
+        <div class="card cert">
+          <span class="issuer">cPANEL</span>
+          <h3>cPanel &amp; WHM Sales Professional (CPSP)</h3>
+        </div>
+      </div>
+    </section>
 
     <!-- CONTACT -->
     <section id="contact">
-      <h2>Contact</h2>
-      <p>Email: sachin.sankarankutty96@gmail.com</p>
-      <p>Location: Sharjah, UAE</p>
+      <div class="contact-box">
+        <p class="section-label">// contact</p>
+        <h2>Let's build something reliable</h2>
+        <p>
+          I'm open to DevOps, Cloud and Platform Engineering roles in the UAE and remote.
+          The fastest way to reach me is by email.
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="mailto:sachin.sankarankutty96@gmail.com">sachin.sankarankutty96@gmail.com</a>
+          <a class="btn" href="https://www.linkedin.com/in/sachin-sankarankutty" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="Sachin_S_DevOps_CV.pdf" download>Download CV</a>
+        </div>
+      </div>
     </section>
 
-    <footer>
-      © 2025 Sachin S
-    </footer>
+  </main>
 
-  </div>
+  <footer>
+    © <span id="year">2026</span> Sachin S · DevOps &amp; Cloud Engineer · UAE
+  </footer>
 
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
